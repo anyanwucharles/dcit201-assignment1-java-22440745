@@ -14,3 +14,17 @@ I used an AI coding assistant to help draft, review, and troubleshoot parts of t
 - Why there is no setBalance(): External callers should not overwrite the balance directly because that bypasses validation rules such as positive amounts, PIN checks, DAILY_LIMIT (5000.0), and transactionCount updates. Balances must only change through deposit(), withdraw(), and transfer().
 - Why there is no getPin(): Exposing a PIN getter leaks sensitive authentication data outside the class. PIN verification belongs inside MoMoWallet during operations like withdraw(), transfer(), and changePin().
 - What could go wrong if balance were public: Outside code could set balance to a negative value, drain funds without incrementing transactionCount, bypass DAILY_LIMIT, or leave the wallet state inconsistent with its transaction history.
+
+## Question 2: Inheritance (Transport Fares)
+
+### Class Hierarchy
+```text
+Vehicle
+├── Trotro
+├── Taxi
+└── IntercityBus
+    └── VipBus
+```
+    Taxi.java: error:``` getRegistrationNumber() in Taxi cannot override getRegistrationNumber() in Vehicle
+  overridden method is final
+
