@@ -28,3 +28,8 @@ Vehicle
     Taxi.java: error:``` getRegistrationNumber() in Taxi cannot override getRegistrationNumber() in Vehicle
   overridden method is final
 
+## Question 3: Polymorphism (Staff Payroll)
+
+- *Compile-time polymorphism (overloading):* Payroll.calculateBonus(Employee e) (10% default) and Payroll.calculateBonus(Employee e, double percent) are overloaded methods resolved at compile time based on the parameter list.
+- *Run-time polymorphism (overriding):* calculatePay(), getRole(), and toString() are overridden in the hierarchy (Employee, HourlyEmployee, CommissionEmployee, and Intern), so dynamic method dispatch selects the subclass implementation at runtime.
+- *Why Employee[] still prints the right role:* Even though the array reference type is Employee, each element points to its actual runtime object, so Employee.toString() calls that object's overridden getRole() and calculatePay() methods.
