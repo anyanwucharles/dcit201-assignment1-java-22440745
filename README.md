@@ -1,55 +1,55 @@
 # DCIT 201 Assignment 1 - Java
 
-## AI Tool Usage Statement
-I used an AI coding assistant to help draft, review, and troubleshoot parts of the code and explanations. I manually reviewed, compiled, and tested the code in VS Code before committing.
+## Student Details
+- *Full Name:* Anyanwu Charles Chisom
+- *Index Number / Student ID:* 22440745
+- *Repository Link:* https://github.com/<anyanwucharles>/dcit201-assignment1-java-22440745
 
 ## Repository Structure
-- q1-encapsulation/ — MoMoWallet.java and WalletTest.java
-- q2-inheritance/ — Pending
-- q3-polymorphism/ — Pending
-- q4-abstraction/ — Pending
+- q1-encapsulation/
+- q2-inheritance/
+- q3-polymorphism/
+- q4-abstraction/
+- README.md
+- .gitignore (excludes *.class)
 
-## Question 1: Encapsulation (MoMoWallet)
+## How to Run & Outputs
 
-- Why there is no setBalance(): External callers should not overwrite the balance directly because that bypasses validation rules such as positive amounts, PIN checks, DAILY_LIMIT (5000.0), and transactionCount updates. Balances must only change through deposit(), withdraw(), and transfer().
-- Why there is no getPin(): Exposing a PIN getter leaks sensitive authentication data outside the class. PIN verification belongs inside MoMoWallet during operations like withdraw(), transfer(), and changePin().
-- What could go wrong if balance were public: Outside code could set balance to a negative value, drain funds without incrementing transactionCount, bypass DAILY_LIMIT, or leave the wallet state inconsistent with its transaction history.
-
-## Question 2: Inheritance (Transport Fares)
-
-### Class Hierarchy
+### Question 1: Encapsulation
+- *How to run:* <add compile/run commands>
+- *Output:*
 ```text
-Vehicle
-├── Trotro
-├── Taxi
-└── IntercityBus
-    └── VipBus
-```
-    Taxi.java: error:``` getRegistrationNumber() in Taxi cannot override getRegistrationNumber() in Vehicle
-  overridden method is final
-
-## Question 3: Polymorphism (Staff Payroll)
-
-- *Compile-time polymorphism (overloading):* Payroll.calculateBonus(Employee e) (10% default) and Payroll.calculateBonus(Employee e, double percent) are overloaded methods resolved at compile time based on the parameter list.
-- *Run-time polymorphism (overriding):* calculatePay(), getRole(), and toString() are overridden in the hierarchy (Employee, HourlyEmployee, CommissionEmployee, and Intern), so dynamic method dispatch selects the subclass implementation at runtime.
-- *Why Employee[] still prints the right role:* Even though the array reference type is Employee, each element points to its actual runtime object, so Employee.toString() calls that object's overridden getRole() and calculatePay() methods.
-
-# Question 4: Abstraction (Student Notification Service)
-
-## Overview
-This module implements the faculty's student notification system using abstraction and interfaces so callers depend on Notification (and Schedulable where applicable) rather than concrete delivery channels.
-
-## Files in q4-abstraction
-- Notification.java: Abstract base class with private final recipient and message fields, constructor, getters, abstract hooks (getChannel(), isValidRecipient(), getCost()), and a public final String send() template method.
-- Schedulable.java: Interface declaring String schedule(String dateTime).
-- SmsNotification.java: Extends Notification and implements Schedulable; validates 10-digit numbers starting with 0 and charges GHS 0.05 per 160-character segment (or part of 160).
-- EmailNotification.java: Extends Notification and implements Schedulable; validates an @ with a . somewhere after it and has zero cost.
-- PushNotification.java: Extends Notification (not Schedulable); validates tokens starting with tok_ of at least 12 characters and has zero cost.
-- NotificationService.java: Keeps a List<Notification> with add(), sendAll() (prints each result and returns total cost of valid notifications), and scheduleAll(String dateTime) (schedules only valid Schedulable notifications).
-- NotificationTest.java: Tests valid/invalid recipients, an SMS longer than 160 characters, sendAll(), total cost, and scheduleAll().
-
-## Compile and Run (VS Code PowerShell)
-```powershell
+<Valid deposit (2000): true
+Invalid deposit (-100): false
+Withdraw wrong PIN: false
+Withdraw 400 (valid): true
+Transfer 500 to Kwame: true
+Withdraw > balance: false
+Withdraw 4200 (exceeds daily limit): false
+Change PIN (invalid): false
+Change PIN (valid): true
+Caught invalid phone number: Phone number must be 10 digits starting with 0.
+--- Final Wallets ---
+Ama Mensah (024**567): GHS 7100.00 | Transactions: 4
+Kwame Boateng (020**543): GHS 500.00 | Transactions: 1
+PS C:\Users\CHISOM\Desktop\DCIT201-Assignment1\q1-encapsulation> >
+<Reg: GR-1234-24 | Capacity: 15 | Route: Circle - Madina | Fare (20 km): GHS 21.00
+Reg: GW-4410-23 | Capacity: 4 | A/C: Yes | Fare (20 km): GHS 45.60
+Reg: GC-8821-22 | Capacity: 45 | Company: STC | Fare (20 km): GHS 50.00
+Reg: GT-9901-25 | Capacity: 36 | Company: VIP Jeoun | Wi-Fi: Yes | Fare (20 km): GHS 90.00
+PS C:\Users\CHISOM\Desktop\DCIT201-Assignment1\q2-inheritance> >
+<EMP-001 | Ama Mensah | Role: Salaried | Pay: GHS 4500.00
+EMP-002 | Kwame Boateng | Role: Hourly | Pay: GHS 6387.50
+EMP-003 | Efua Owusu | Role: Commission | Pay: GHS 3200.00
+EMP-004 | Kojo Appiah | Role: Intern | Pay: GHS 1200.00
+Total Payroll: GHS 15287.50
+Bonus (default 10%) for Ama Mensah: GHS 450.00
+Bonus (15%) for Ama Mensah: GHS 675.00
+Ama Mensah is on a fixed amount (GHS 4500.00).
+Kwame Boateng worked 175.0 hours.
+Efua Owusu made GHS 15000.00 in sales.
+Kojo Appiah is on a fixed amount (GHS 1200.00).
+PS C:\Users\CHISOM\Desktop\DCIT201-Assignment1\q3-polymorphism> >
 cd q4-abstraction
-javac *.java
-java NotificationTest
+javac Schedulable.java Notification.java SmsNotification.java EmailNotification.java PushNotification.java NotificationService.java NotificationTest.java
+java -cp . NotificationTest
