@@ -33,3 +33,23 @@ Vehicle
 - *Compile-time polymorphism (overloading):* Payroll.calculateBonus(Employee e) (10% default) and Payroll.calculateBonus(Employee e, double percent) are overloaded methods resolved at compile time based on the parameter list.
 - *Run-time polymorphism (overriding):* calculatePay(), getRole(), and toString() are overridden in the hierarchy (Employee, HourlyEmployee, CommissionEmployee, and Intern), so dynamic method dispatch selects the subclass implementation at runtime.
 - *Why Employee[] still prints the right role:* Even though the array reference type is Employee, each element points to its actual runtime object, so Employee.toString() calls that object's overridden getRole() and calculatePay() methods.
+
+# Question 4: Abstraction (Student Notification Service)
+
+## Overview
+This module implements the faculty's student notification system using abstraction and interfaces so callers depend on Notification (and Schedulable where applicable) rather than concrete delivery channels.
+
+## Files in q4-abstraction
+- Notification.java: Abstract base class with private final recipient and message fields, constructor, getters, abstract hooks (getChannel(), isValidRecipient(), getCost()), and a public final String send() template method.
+- Schedulable.java: Interface declaring String schedule(String dateTime).
+- SmsNotification.java: Extends Notification and implements Schedulable; validates 10-digit numbers starting with 0 and charges GHS 0.05 per 160-character segment (or part of 160).
+- EmailNotification.java: Extends Notification and implements Schedulable; validates an @ with a . somewhere after it and has zero cost.
+- PushNotification.java: Extends Notification (not Schedulable); validates tokens starting with tok_ of at least 12 characters and has zero cost.
+- NotificationService.java: Keeps a List<Notification> with add(), sendAll() (prints each result and returns total cost of valid notifications), and scheduleAll(String dateTime) (schedules only valid Schedulable notifications).
+- NotificationTest.java: Tests valid/invalid recipients, an SMS longer than 160 characters, sendAll(), total cost, and scheduleAll().
+
+## Compile and Run (VS Code PowerShell)
+```powershell
+cd q4-abstraction
+javac *.java
+java NotificationTest
